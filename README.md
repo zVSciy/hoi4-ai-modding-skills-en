@@ -1,72 +1,72 @@
 # HOI4 AI Modding Skills
 
-为 AI 助手编写的**《钢铁雄心 4》模组开发技能包**（Agent Skills / `SKILL.md` 格式），适用于 Claude Code、Cherry Studio 等支持技能机制的客户端。
+A **Hearts of Iron IV modding skill pack** written for AI assistants (Agent Skills / `SKILL.md` format), for use with Claude Code, Cherry Studio and other clients that support skills.
 
-> AI agent skills for **Hearts of Iron IV** modding — targeted at game version 1.19.2 (Operation Postern). Written in Chinese.
+> AI agent skills for **Hearts of Iron IV** modding, targeting game version 1.19.2 (Operation Postern).
 
-## 收录技能
+## Included Skills
 
-| 技能 | 说明 |
+| Skill | Description |
 |---|---|
-| [`hoi4-modding`](hoi4-modding/SKILL.md) | 编写、修改与调试 HOI4 模组代码：国策树、事件、决议、国家精神、科技、州与省份、国家历史、角色、本地化、脚本效果 / 触发器、`descriptor.mod`…… |
+| [`hoi4-modding`](hoi4-modding/SKILL.md) | Write, modify and debug HOI4 mod code: focus trees, events, decisions, national spirits, technologies, states and provinces, country history, characters, localisation, scripted effects / triggers, `descriptor.mod`, and more |
 
-## 技能内容
+## What the Skill Covers
 
-- **工作流**：需求理解 → 结构规划 → 代码与本地化同步编写 → 脚本验证 → 交付自检
-- **语法速查**（`references/hoi4-syntax-reference.md`）：各系统全部字段、常见坑与 1.14–1.19 版本差异
-- **机制知识库**（`references/gameplay-*.md`）：政治 / 工业 / 科研 / 军事 / 外交 / 领土 / 人物 / 情报八大主题的数值与机制参考（来源：hagane.works 钢之工坊社区，基于 1.19.2 核对与实测）——让设计符合游戏机制，而不只是语法正确
-- **验证脚本**（`scripts/validate_hoi4_mod.py`）：括号配对、引用闭环、事件 namespace、整数 id、本地化覆盖、BOM 规范自检
-- **评估用例**（`evals/`）：技能触发与输出质量评测样例
+- **Workflow**: understand the request → plan the structure → write code and localisation together → validate the scripts → self-check before delivery
+- **Syntax reference** (`references/hoi4-syntax-reference.md`): every field for each system, common pitfalls, and the differences between versions 1.14 and 1.19
+- **Game mechanics knowledge base** (`references/gameplay-*.md`): values and mechanics for eight topics: politics, industry, research, military, diplomacy, territory, characters and intelligence. Sourced from the hagane.works (钢之工坊) community, then checked and tested against 1.19.2. This keeps designs in line with how the game actually plays, not just syntactically valid.
+- **Validation script** (`scripts/validate_hoi4_mod.py`): checks bracket matching, that all references resolve, event namespaces, integer IDs, localisation coverage and BOM encoding
+- **Evaluation cases** (`evals/`): sample cases for testing whether the skill triggers and how good its output is
 
-## 安装
+## Installation
 
 ### Claude Code
 
-将技能文件夹复制到技能目录（保持文件夹名与技能名一致）：
+Copy the skill folder into your skills directory (the folder name must match the skill name):
 
 ```bash
-# 用户级（所有项目可用）
+# User level (available in all projects)
 cp -r hoi4-modding ~/.claude/skills/
 
-# 或项目级（仅当前项目）
+# Or project level (current project only)
 mkdir -p .claude/skills && cp -r hoi4-modding .claude/skills/
 ```
 
 ### Cherry Studio
 
-- 方法一：设置 → 技能 → 通过本仓库 `hoi4-modding/SKILL.md` 的 GitHub 链接安装；
-- 方法二：把 `hoi4-modding/` 文件夹复制到 Cherry 技能库目录（Windows：`%APPDATA%\CherryStudio\Data\Skills\`）。
+- Option 1: Settings → Skills → install using the GitHub link to `hoi4-modding/SKILL.md` in this repo
+- Option 2: copy the `hoi4-modding/` folder into Cherry's skills directory (Windows: `%APPDATA%\CherryStudio\Data\Skills\`)
 
-### 其他客户端
+### Other Clients
 
-任何支持 Agent Skills（`SKILL.md`）机制的客户端：把 `hoi4-modding/` 整个文件夹放进其技能目录即可；`SKILL.md` 的 YAML frontmatter（name / description）已包含触发条件。
+For any client that supports Agent Skills (`SKILL.md`), put the whole `hoi4-modding/` folder into its skills directory. The YAML frontmatter in `SKILL.md` (name / description) already defines when the skill triggers.
 
-## 使用示例
+## Usage Examples
 
-安装完成后与 AI 对话即可自动触发，例如：
+Once installed, the skill triggers on its own during a normal conversation with the AI. For example:
 
-- “帮我的德国国策树加个工业分支”
-- “给这个 tag 写一个 1936 年开局事件”
-- “这段 HOI4 代码报错（附 error.log），帮我看看哪里不对”
-- “设计一条材料学国家精神链，数值要符合 1.19 机制”
+- "Add an industry branch to my Germany focus tree"
+- "Write a 1936 start event for this tag"
+- "This HOI4 code throws errors (error.log attached), can you find what's wrong?"
+- "Design a national spirit chain for material science, with values that fit 1.19 mechanics"
 
-## 目录结构
+## Directory Structure
 
 ```
 hoi4-ai-modding-skills/
-└── hoi4-modding/                  # 技能本体（整个文件夹即一个技能）
-    ├── SKILL.md                   # 技能定义（frontmatter 描述触发条件）
-    ├── references/                # 语法速查 + 机制知识库
-    ├── scripts/                   # 验证脚本
-    └── evals/                     # 评估用例
+└── hoi4-modding/                  # The skill itself (the whole folder is one skill)
+    ├── SKILL.md                   # Skill definition (frontmatter describes trigger conditions)
+    ├── references/                # Syntax reference + mechanics knowledge base
+    ├── scripts/                   # Validation script
+    └── evals/                     # Evaluation cases
 ```
 
-## 说明与致谢
+## Notes and Acknowledgements
 
-- 技能面向 AI 助手撰写，默认中文交流；目标游戏版本 **1.19.2（Operation Postern）**，写法与 1.14–1.18 基本兼容（差异在参考文档中标注）。
-- 游戏机制参考数据来源：hagane.works「钢之工坊」HOI4 模组知识社区，基于原版 1.19.2 核对与实测。
-- 本仓库为社区非官方项目，与 Paradox Interactive 无关联；《Hearts of Iron IV》及相关内容的版权归 Paradox Interactive 所有。
+- The skill is written for AI assistants and communicates in Chinese by default. It targets game version **1.19.2 (Operation Postern)**. The code style is mostly compatible with 1.14–1.18, and the reference docs mark where versions differ.
+- Game mechanics data comes from the hagane.works (钢之工坊) HOI4 modding community and was checked and tested against vanilla 1.19.2.
+- This is an unofficial community project with no affiliation to Paradox Interactive. Copyright for Hearts of Iron IV and related content belongs to Paradox Interactive.
 
-## 许可
+## License
 
 [MIT License](LICENSE)
